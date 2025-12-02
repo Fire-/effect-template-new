@@ -1,0 +1,1 @@
+give an agent the prompt and say "Use           █   SETUP.prompt.md to set up this new project: [project       █   description]". It'll gather details, customize             █   AGENTS.template.md, and create both AGENTS.md and PLAN.md.
