@@ -2,6 +2,22 @@
 
 You are setting up a new Bun+Effect project. Use `AGENTS.template.md` as your base and follow this guide to customize it for the specific project.
 
+**IMPORTANT:** Before writing any Effect code, always consult [effect.solutions](https://www.effect.solutions) for best practices and patterns.
+
+## Step 0: Effect Solutions CLI Setup
+
+Before gathering project details, ensure `effect-solutions` CLI is available:
+
+```bash
+# Check if installed
+effect-solutions list
+
+# If not installed, install globally
+bun add -g effect-solutions@latest
+```
+
+This provides access to Effect best practices throughout setup.
+
 ## Step 1: Gather Project Details
 
 Ask the user (or infer from context) the following and record their answers:
@@ -73,6 +89,77 @@ Write the customized AGENTS.md to the project root using the updated template. V
 - [ ] Code examples are relevant to project type
 - [ ] Environment variables match what the project actually needs
 - [ ] Dependencies list is accurate
+- [ ] Effect Best Practices section includes effect-solutions markers
+
+## Step 3.5: Effect Language Service Setup
+
+Set up the Effect Language Service for enhanced IDE diagnostics:
+
+```bash
+# Install as dev dependency
+bun add -d @effect/language-service
+
+# Patch TypeScript for build-time diagnostics
+bunx effect-language-service patch
+```
+
+Add to `tsconfig.json`:
+```json
+{
+  "compilerOptions": {
+    "plugins": [
+      { "name": "@effect/language-service" }
+    ]
+  }
+}
+```
+
+Add prepare script to `package.json` (persists patch across installs):
+```json
+{
+  "scripts": {
+    "prepare": "effect-language-service patch"
+  }
+}
+```
+
+For VS Code/Cursor, create `.vscode/settings.json`:
+```json
+{
+  "typescript.tsdk": "./node_modules/typescript/lib",
+  "typescript.enablePromptUseWorkspaceTsdk": true
+}
+```
+
+## Step 3.6: TypeScript Configuration
+
+Consult `effect-solutions show tsconfig` for recommended settings. Key options:
+
+```json
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "NodeNext",
+    "moduleDetection": "force",
+    "strict": true,
+    "exactOptionalPropertyTypes": true,
+    "noUnusedLocals": true,
+    "noImplicitOverride": true,
+    "verbatimModuleSyntax": true,
+    "incremental": true,
+    "skipLibCheck": true,
+    "plugins": [{ "name": "@effect/language-service" }]
+  }
+}
+```
+
+## Step 3.7: Clone Effect Source Reference
+
+Run `effect-solutions setup` in the project root. This:
+- Clones the Effect monorepo to `.reference/effect/` (shallow clone)
+- Adds `.reference/` to `.gitignore`
+
+AI agents can search `.reference/effect/` for real Effect implementations when documentation isn't enough.
 
 ## Step 4: Create PLAN.md
 
@@ -109,6 +196,9 @@ Before finishing:
 - [ ] Project structure makes sense for the feature set
 - [ ] No placeholder text remains
 - [ ] Git can be initialized and `bun install` would work
+- [ ] Effect Language Service is configured in tsconfig.json
+- [ ] `.vscode/settings.json` exists with TypeScript workspace settings
+- [ ] `effect-solutions setup` has been run (or noted as first step)
 
 ## Step 6: Summary
 
@@ -126,3 +216,6 @@ Present the user with:
 - Keep PLAN.md chunks concrete and actionable—avoid vague tasks
 - If environment variables are unclear, document them as required but note they can be refined during implementation
 - Use code examples from AGENTS.template.md as inspiration but adapt them to the specific project
+- **Always run `effect-solutions show <topic>` before writing Effect code** for the relevant patterns (services-and-layers, error-handling, data-modeling, etc.)
+- The `.reference/effect/` directory is invaluable for finding real implementations—search it when docs aren't enough
+- Schema lives in `effect/Schema`; do NOT install `@effect/schema` (deprecated since Effect 3.10)

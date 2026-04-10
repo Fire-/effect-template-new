@@ -39,6 +39,11 @@ bun test src/[dir]       # Run tests in specific directory
 # Linting (if biome is added)
 bun run lint             # Lint code
 bun run format           # Format code
+
+# Effect Solutions (patterns & best practices)
+effect-solutions list                    # List all topics
+effect-solutions show <topic>...         # Show specific topic(s)
+effect-solutions setup                   # Clone Effect source to .reference/effect/
 ```
 
 ## Project Structure
@@ -151,8 +156,8 @@ describe("MyService", () => {
 | `effect` | Core Effect runtime, Schema, Stream |
 | `@effect/platform` | Platform-agnostic APIs |
 | `@effect/platform-bun` | Bun-specific implementations |
-| `effect-env` | Type-safe environment variables |
-| `@effect/language-service` | LSP for better IDE support |
+| `@effect/language-service` | LSP for better IDE support (dev dependency) |
+| `effect-solutions` | CLI for Effect best practices (global or dev) |
 
 ## Common Tasks
 
@@ -220,8 +225,26 @@ chunk(3): add core service implementations
 chunk(5): implement CLI interface
 ```
 
+## Effect Best Practices
+
+<!-- effect-solutions:start -->
+**IMPORTANT:** Always consult effect-solutions before writing Effect code.
+
+1. Run `effect-solutions list` to see available guides
+2. Run `effect-solutions show <topic>...` for relevant patterns (supports multiple topics)
+3. Search `.reference/effect/` for real implementations (run `effect-solutions setup` first)
+
+Topics: quick-start, project-setup, tsconfig, basics, services-and-layers, data-modeling, error-handling, config, testing, cli.
+
+Never guess at Effect patterns - check the guide first.
+<!-- effect-solutions:end -->
+
+## Local Effect Source
+
+The Effect repository is cloned to `.reference/effect/` for reference. Use this to explore APIs, find usage examples, and understand implementation details when the documentation isn't enough.
+
 ## Resources
 
-- [Effect Docs](https://effect.website/docs)
-- [Effect Patterns](https://github.com/PaulJPhilp/EffectPatterns)
+- [Effect Solutions](https://www.effect.solutions) - Best practices and patterns
+- [Effect Docs](https://effect.website/docs) - Official documentation
 - [Bun API Reference](https://bun.sh/docs)
